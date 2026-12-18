@@ -11,6 +11,17 @@ import errorHandler from './middleware/errorHandler.js';
 
 const app = express();
 
+// API root — makes the backend's public URL self-describing instead of returning
+// Express' default "Cannot GET /" response.
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    service: 'TravelAI API',
+    status: 'ok',
+    health: '/api/health',
+    endpoints: ['/api/auth', '/api/destinations', '/api/ai', '/api/wishlist', '/api/trips'],
+  });
+});
+
 // Middleware
 const allowedOrigins = [
   'http://localhost:5173',
