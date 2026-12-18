@@ -20,8 +20,24 @@ const allowedOrigins = [
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) callback(null, true);
-    else callback(new Error('Not allowed by CORS'));
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    // Vercel creates a unique *.vercel.app hostname for each frontend deployment.
+    // Permit only this frontend project's production and deployment hostnames.
+    try {
+      const hostname = new URL(origin).hostname;
+      const isTravelFrontend =
+        hostname === 'travelmain-frontend.vercel.app' ||
+        (hostname.startsWith('travelmain-frontend-') && hostname.endsWith('.vercel.app'));
+
+      if (isTravelFrontend) return callback(null, true);
+    } catch {
+      // Invalid Origin header: reject below.
+    }
+
+    return callback(new Error('Not allowed by CORS'));
   },
   credentials: true,
 }));
