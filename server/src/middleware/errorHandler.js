@@ -55,8 +55,18 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Operational errors (AppError instances — safe to expose)
+  // Operational errors are safe to return, but must still be logged for production diagnosis.
   if (err.isOperational) {
+    if (req.path.startsWith('/api/ai')) {
+      console.error('[AI_API_OPERATIONAL_ERROR]', {
+        method: req.method,
+        path: req.path,
+        statusCode: err.statusCode,
+        message: err.message,
+        name: err.name,
+        stack: err.stack,
+      });
+    }
     return res.status(err.statusCode).json({
       status: err.status,
       message: err.message,
