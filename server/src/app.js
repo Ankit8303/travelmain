@@ -30,7 +30,9 @@ app.use(cors({
       const hostname = new URL(origin).hostname;
       const isTravelFrontend =
         hostname === 'travelmain-frontend.vercel.app' ||
-        (hostname.startsWith('travelmain-frontend-') && hostname.endsWith('.vercel.app'));
+        hostname === 'travelmain-m4bi.vercel.app' ||
+        (hostname.startsWith('travelmain-frontend-') && hostname.endsWith('.vercel.app')) ||
+        (hostname.startsWith('travelmain-m4bi-') && hostname.endsWith('.vercel.app'));
 
       if (isTravelFrontend) return callback(null, true);
     } catch {
